@@ -1,0 +1,9 @@
+{"ts": 4230.1427, "event": "SEND", "index": 0, "seq": 0, "attempt": 1}
+{"ts": 4230.344126, "event": "TIMEOUT", "index": 0, "seq": 0}
+{"ts": 4230.344321, "event": "SEND", "index": 0, "seq": 0, "attempt": 2}
+{"ts": 4230.344631, "event": "ACK_ACCEPT", "index": 0, "seq": 0}
+{"ts": 4230.344677, "event": "SEND", "index": 1, "seq": 1, "attempt": 1}
+{"ts": 4230.344771, "event": "ACK_ACCEPT", "index": 1, "seq": 1}
+{"ts": 4230.344805, "event": "SEND", "index": 2, "seq": 0, "attempt": 1}
+{"ts": 4230.344878, "event": "ACK_ACCEPT", "index": 2, "seq": 0}
+{"ts": 4230.344935, "event": "COMPLETE", "count": 3}

@@ -1,0 +1,7 @@
+{"ts": 4230.14297, "event": "CORRUPT", "reason": "checksum mismatch"}
+{"ts": 4230.34445, "event": "DELIVER", "seq": 0, "message": "M0-hello"}
+{"ts": 4230.344587, "event": "ACK_SEND", "seq": 0}
+{"ts": 4230.344704, "event": "DELIVER", "seq": 1, "message": "M1-網路測試"}
+{"ts": 4230.344748, "event": "ACK_SEND", "seq": 1}
+{"ts": 4230.344826, "event": "DELIVER", "seq": 0, "message": "M2-finish"}
+{"ts": 4230.344857, "event": "ACK_SEND", "seq": 0}

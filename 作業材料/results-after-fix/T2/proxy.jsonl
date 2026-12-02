@@ -1,0 +1,8 @@
+{"ts": 4229.279083, "event": "FORWARD", "direction": "DATA", "seq": 0, "occurrence": 1}
+{"ts": 4229.279353, "event": "DROP", "direction": "ACK", "seq": 0, "occurrence": 1}
+{"ts": 4229.479703, "event": "FORWARD", "direction": "DATA", "seq": 0, "occurrence": 2}
+{"ts": 4229.479797, "event": "FORWARD", "direction": "ACK", "seq": 0, "occurrence": 2}
+{"ts": 4229.480042, "event": "FORWARD", "direction": "DATA", "seq": 1, "occurrence": 1}
+{"ts": 4229.480157, "event": "FORWARD", "direction": "ACK", "seq": 1, "occurrence": 1}
+{"ts": 4229.480296, "event": "FORWARD", "direction": "DATA", "seq": 0, "occurrence": 3}
+{"ts": 4229.481141, "event": "FORWARD", "direction": "ACK", "seq": 0, "occurrence": 3}

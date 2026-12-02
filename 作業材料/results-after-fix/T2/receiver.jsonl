@@ -1,0 +1,7 @@
+{"ts": 4229.279138, "event": "DELIVER", "seq": 0, "message": "M0-hello"}
+{"ts": 4229.279332, "event": "ACK_SEND", "seq": 0}
+{"ts": 4229.479763, "event": "ACK_SEND", "seq": 0}
+{"ts": 4229.48006, "event": "DELIVER", "seq": 1, "message": "M1-網路測試"}
+{"ts": 4229.480141, "event": "ACK_SEND", "seq": 1}
+{"ts": 4229.480302, "event": "DELIVER", "seq": 0, "message": "M2-finish"}
+{"ts": 4229.480332, "event": "ACK_SEND", "seq": 0}

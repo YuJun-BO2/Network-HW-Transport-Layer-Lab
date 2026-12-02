@@ -4,6 +4,7 @@ Diagnose failures using tests and logs. Preserve CLI and event names.
 import argparse
 import json
 import socket
+import time
 from common import build_packet, parse_packet, PacketError
 from eventlog import EventLogger
 
@@ -14,26 +15,49 @@ def run(args):
         messages = json.load(f)
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.bind(('127.0.0.1', 0))
-        sock.settimeout(args.rto)
+        # 解析目的位址，供後續驗證 ACK 來源。
+        target = (socket.gethostbyname(args.host), args.port)
         for index, message in enumerate(messages):
             seq = index % 2
             packet = build_packet('D', seq, message.encode('utf-8'))
-            sock.sendto(packet, (args.host, args.port))
-            log.write('SEND', index=index, seq=seq, attempt=1)
-            try:
-                ack_bytes, address = sock.recvfrom(2048)
-            except socket.timeout:
-                log.write('TIMEOUT', index=index, seq=seq)
-                return 1
-            try:
-                ack = parse_packet(ack_bytes, verify_checksum=True)
-            except PacketError:
-                log.write('ACK_IGNORE', index=index, reason='malformed')
-                return 1
-            if ack['type'] == 'A':
-                log.write('ACK_ACCEPT', index=index, seq=ack['seq'])
+            # 同一筆資料逾時後重傳，直到收到正確 ACK 或達到嘗試上限。
+            for attempt in range(1, args.max_attempts + 1):
+                sock.sendto(packet, target)
+                log.write('SEND', index=index, seq=seq, attempt=attempt)
+                # 固定本次截止時間，避免無效 ACK 重設等待時間。
+                deadline = time.monotonic() + args.rto
+                acknowledged = False
+                while True:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        log.write('TIMEOUT', index=index, seq=seq)
+                        break
+                    sock.settimeout(remaining)
+                    try:
+                        ack_bytes, address = sock.recvfrom(2048)
+                    except socket.timeout:
+                        log.write('TIMEOUT', index=index, seq=seq)
+                        break
+                    # 只接受來源、格式和序號都正確的 ACK。
+                    if address != target:
+                        log.write('ACK_IGNORE', index=index, reason='wrong source')
+                        continue
+                    try:
+                        ack = parse_packet(ack_bytes, verify_checksum=True)
+                    except PacketError:
+                        log.write('ACK_IGNORE', index=index, reason='malformed')
+                        continue
+                    if ack['type'] != 'A':
+                        log.write('ACK_IGNORE', index=index, reason='not ACK')
+                    elif ack['seq'] != seq:
+                        log.write('ACK_IGNORE', index=index, reason='wrong sequence')
+                    else:
+                        log.write('ACK_ACCEPT', index=index, seq=ack['seq'])
+                        acknowledged = True
+                        break
+                if acknowledged:
+                    break
             else:
-                log.write('ACK_IGNORE', index=index, reason='not ACK')
                 return 1
     log.write('COMPLETE', count=len(messages))
     return 0

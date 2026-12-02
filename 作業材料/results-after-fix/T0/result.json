@@ -1,0 +1,12 @@
+{
+  "id": "T0",
+  "pass": true,
+  "sender_exit": 0,
+  "delivered": [
+    "M0-hello",
+    "M1-網路測試",
+    "M2-finish"
+  ],
+  "retry_count": 0,
+  "problems": []
+}

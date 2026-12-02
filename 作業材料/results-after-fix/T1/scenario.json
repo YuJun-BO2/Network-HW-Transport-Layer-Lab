@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "direction": "DATA",
+      "seq": 0,
+      "occurrence": 1,
+      "action": "drop"
+    }
+  ]
+}
