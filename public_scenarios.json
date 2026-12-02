@@ -1,0 +1,10 @@
+{
+  "cases": [
+    {"id":"T0", "description":"No fault", "rules":[], "min_retransmissions":0},
+    {"id":"T1", "description":"Drop first DATA(seq=0)", "rules":[{"direction":"DATA","seq":0,"occurrence":1,"action":"drop"}], "min_retransmissions":1},
+    {"id":"T2", "description":"Drop first ACK(seq=0)", "rules":[{"direction":"ACK","seq":0,"occurrence":1,"action":"drop"}], "min_retransmissions":1},
+    {"id":"T3", "description":"Corrupt first DATA(seq=0)", "rules":[{"direction":"DATA","seq":0,"occurrence":1,"action":"corrupt"}], "min_retransmissions":1},
+    {"id":"T4", "description":"Delay first ACK(seq=0) 300ms (RTO=200ms)", "rules":[{"direction":"ACK","seq":0,"occurrence":1,"action":"delay","delay_ms":300}], "min_retransmissions":1},
+    {"id":"T5", "description":"Drop first DATA and first ACK(seq=0)", "rules":[{"direction":"DATA","seq":0,"occurrence":1,"action":"drop"},{"direction":"ACK","seq":0,"occurrence":1,"action":"drop"}], "min_retransmissions":2}
+  ]
+}
