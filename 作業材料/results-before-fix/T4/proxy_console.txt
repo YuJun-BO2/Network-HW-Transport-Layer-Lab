@@ -1,0 +1,11 @@
+{"ts": 3501.280594, "event": "FORWARD", "direction": "DATA", "seq": 0, "occurrence": 1}
+{"ts": 3501.280821, "event": "DELAY", "direction": "ACK", "seq": 0, "ms": 300}
+{"ts": 3501.583335, "event": "FORWARD_DELAYED"}
+Traceback (most recent call last):
+  File "C:\Users\YuJun\iCloudDrive\輔仁大學\計算機網路\CH3作業\fault_proxy.py", line 96, in <module>
+    main(p.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\YuJun\iCloudDrive\輔仁大學\計算機網路\CH3作業\fault_proxy.py", line 44, in main
+    raw, origin = sock.recvfrom(2048)
+                  ~~~~~~~~~~~~~^^^^^^
+ConnectionResetError: [WinError 10054] 遠端主機已強制關閉一個現存的連線。

@@ -1,0 +1,15 @@
+{
+  "id": "T3",
+  "pass": false,
+  "sender_exit": 0,
+  "delivered": [
+    "m0-hello",
+    "M1-網路測試",
+    "M2-finish"
+  ],
+  "retry_count": 0,
+  "problems": [
+    "delivery mismatch: expected ['M0-hello', 'M1-網路測試', 'M2-finish'], got ['m0-hello', 'M1-網路測試', 'M2-finish']",
+    "too few retransmissions: 0"
+  ]
+}

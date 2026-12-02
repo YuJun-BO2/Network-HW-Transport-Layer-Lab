@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "direction": "ACK",
+      "seq": 0,
+      "occurrence": 1,
+      "action": "delay",
+      "delay_ms": 300
+    }
+  ]
+}

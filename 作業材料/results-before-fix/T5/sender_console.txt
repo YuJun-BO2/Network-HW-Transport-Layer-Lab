@@ -1,0 +1,2 @@
+{"ts": 3502.151884, "event": "SEND", "index": 0, "seq": 0, "attempt": 1}
+{"ts": 3502.355582, "event": "TIMEOUT", "index": 0, "seq": 0}

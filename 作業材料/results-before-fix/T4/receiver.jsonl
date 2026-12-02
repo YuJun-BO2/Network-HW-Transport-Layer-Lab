@@ -1,0 +1,2 @@
+{"ts": 3501.280636, "event": "DELIVER", "seq": 0, "message": "M0-hello"}
+{"ts": 3501.280803, "event": "ACK_SEND", "seq": 0}

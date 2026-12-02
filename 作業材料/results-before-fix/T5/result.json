@@ -1,0 +1,12 @@
+{
+  "id": "T5",
+  "pass": false,
+  "sender_exit": 1,
+  "delivered": [],
+  "retry_count": 0,
+  "problems": [
+    "sender did not complete",
+    "delivery mismatch: expected ['M0-hello', 'M1-網路測試', 'M2-finish'], got []",
+    "too few retransmissions: 0"
+  ]
+}
